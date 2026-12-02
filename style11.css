@@ -1,0 +1,163 @@
+:root {
+  --bg: #e7e8f4;
+  --panel: #f6f6fb;
+  --ink: #232552;
+  --muted: #6c6f9a;
+  --bubble: #ffffff;
+  --accent: #1f9d8a;
+  --danger: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  height: min(720px, calc(100vh - 32px));
+  background: var(--panel);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(35, 37, 82, 0.18);
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: #fff;
+}
+.app-header h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.count { margin: 2px 0 0; font-size: 0.85rem; color: #b9bbe0; }
+.clear-btn {
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1.5px solid #5b5e9c;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.clear-btn:hover { background: #34376f; }
+
+/* Task feed */
+.feed {
+  flex: 1;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.empty { margin: 0; padding: 0 28px 24px; text-align: center; color: var(--muted); }
+.empty[hidden] { display: none; }
+.feed:not(:empty) + .empty { display: none; }
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 92%;
+  padding: 12px 14px;
+  background: var(--bubble);
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 2px 6px rgba(35, 37, 82, 0.08);
+}
+.task-body { flex: 1; min-width: 0; }
+.task-text { margin: 0; overflow-wrap: anywhere; }
+.task-time { margin: 4px 0 0; font-size: 0.75rem; color: var(--muted); }
+
+.task.done { background: #eceef6; }
+.task.done .task-text { color: var(--muted); text-decoration: line-through; }
+
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.task.done .check { background: var(--accent); }
+.task.done .check::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.delete {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.delete:hover { color: var(--danger); background: #fbeceb; }
+
+/* Composer */
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  background: #fff;
+  border-top: 1px solid #dcdef0;
+}
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+}
+.composer button {
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Visible keyboard focus */
+.composer input:focus-visible,
+.composer button:focus-visible,
+.clear-btn:focus-visible,
+.check:focus-visible,
+.delete:focus-visible { outline: 3px solid #5a8bf2; outline-offset: 2px; }

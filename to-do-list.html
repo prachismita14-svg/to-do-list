@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style11.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>My tasks</h1>
+        <p class="count" id="count">0 left</p>
+      </div>
+      <button class="clear-btn" id="clear-done" type="button">Clear completed</button>
+    </header>
+
+    <ul class="feed" id="task-list" aria-label="Task list"></ul>
+    <p class="empty" id="empty">No tasks yet. Type one below and press Add.</p>
+
+    <form class="composer" id="task-form">
+      <input id="task-input" type="text" placeholder="Write a task or message…"
+             aria-label="New task" autocomplete="off" maxlength="200" required>
+      <button type="submit">Add</button>
+    </form>
+  </main>
+
+  <script src="script3.js"></script>
+</body>
+</html>
